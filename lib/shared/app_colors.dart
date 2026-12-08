@@ -4,6 +4,7 @@ class AppColors {
   AppColors._();
 
   static const charcoal  = Color(0xFF333333);
+  static const offWhite  = Color(0xFFFDEBDD);
   static const cream     = Color(0xFFFFFAF0);
   static const green     = Color(0xFF4CB050);
   static const grey     = Color(0xFF948C8C);

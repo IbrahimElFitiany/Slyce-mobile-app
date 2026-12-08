@@ -1,20 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:slyce/features/auth/application/auth_bootstrap.dart';
 import 'package:slyce/routes/routes.dart';
 import 'package:slyce/shared/app_colors.dart';
+import 'package:slyce/shared/storage/on_boarding_storage.dart';
 
 
 Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: '.env.development');
-  runApp(const MyApp());
+  final prefs = await SharedPreferences.getInstance();
+  
+  runApp(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs)
+      ],
+      child: const MyApp(),
+    )
+  );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerWidget {
 
-  const MyApp({super.key});
+  const new({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    
+    ref.listen(authBootstrapperProvider, (_, _) {});
+
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
@@ -28,9 +45,8 @@ class MyApp extends StatelessWidget {
           surface: AppColors.charcoal,
           onSurface: AppColors.charcoal,
         ),
-        
       ),
-      routerConfig: router,
+      routerConfig: ref.watch(routerProvider),
     );
   }
 }
