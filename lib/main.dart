@@ -18,6 +18,7 @@ Future<void> main() async {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs)
       ],
+      retry: (retryCount, error) => null,
       child: const MyApp(),
     )
   );
