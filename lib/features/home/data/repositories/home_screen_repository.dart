@@ -1,0 +1,36 @@
+import 'dart:async';
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:slyce/features/home/domain/models/recommended_meal.dart';
+import 'package:slyce/shared/api_client.dart';
+
+class HomeScreenRepository {
+
+  final Dio _apiClient;
+
+  new ({required this._apiClient}); 
+
+  Future<List<RecommendedMeal>> getRecommendedMeals() async {
+    final res = await _apiClient.get<List<dynamic>>('/meals/recommended');
+    final items = res.data ?? const [];
+    return items
+      .map((item) => RecommendedMeal.fromJson(item as Map<String, dynamic>))
+      .toList();
+  }
+
+  Future<void> addFavorite(String mealId) async {
+
+    await _apiClient.put('/me/favorite-meals/$mealId');
+
+  }
+
+  Future<void> removeFavorite(String mealId) async {
+    await _apiClient.delete('/me/favorite-meals/$mealId');
+  }
+
+}
+
+final homeScreenRepositoryProvider = Provider<HomeScreenRepository>((ref) {
+  final dio = ref.watch(apiClientProvider);
+  return HomeScreenRepository(apiClient: dio);
+});

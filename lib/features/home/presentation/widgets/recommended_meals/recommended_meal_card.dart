@@ -7,129 +7,135 @@ import 'package:slyce/shared/widgets/price.dart';
 
 class RecommendedMealCard extends StatelessWidget {
 
+  final RecommendedMeal meal;
+  final VoidCallback onFavorite;
+  final VoidCallback onTap;
+
   const new({
     super.key,
     required this.meal,
-    this.onFavorite,
+    required this.onFavorite,
+    required this.onTap,
   });
 
-  final RecommendedMeal meal;
-  final VoidCallback? onFavorite;
 
   @override
   Widget build(BuildContext context) {
 
-    return Container(
-      width: 166,
-      height: 245,
-      padding: const EdgeInsets.all(5),
-      decoration: BoxDecoration(
-        color: AppColors.cream,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.outlineGrey),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-
-          //picture and fav button
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              AspectRatio(
-                aspectRatio: 1,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(15),
-                  child: CachedNetworkImage(
-                    imageUrl:  meal.imageUrl,
-                    fit: BoxFit.cover,
-                    //TODO: Custom Placholder SVG
-                    errorWidget: (_, _, _) => Container(
-                      color: Color.fromARGB(255, 201, 201, 201),
-                      child: const Icon(Icons.fastfood_outlined, size: 48, color: AppColors.grey,),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 166,
+        height: 245,
+        padding: const EdgeInsets.all(5),
+        decoration: BoxDecoration(
+          color: AppColors.cream,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.outlineGrey),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+      
+            //picture and fav button
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                AspectRatio(
+                  aspectRatio: 1,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(15),
+                    child: CachedNetworkImage(
+                      imageUrl:  meal.imageUrl,
+                      fit: BoxFit.cover,
+                      //TODO: Custom Placholder SVG
+                      errorWidget: (_, _, _) => Container(
+                        color: Color.fromARGB(255, 201, 201, 201),
+                        child: const Icon(Icons.fastfood_outlined, size: 48, color: AppColors.grey,),
+                      ),
                     ),
                   ),
                 ),
-              ),
-              
-              Positioned(
-                top: 8,
-                right: 8,
-                child: _FavButton(
-                  size: 30,
-                  color: AppColors.cream,
-                  onTap: onFavorite,
-                  isFavourite: meal.isFavourite,
-                ),
-              ),
-            ],
-          ),
-          
-          SizedBox(height: 4),
-
-          // Title
-          Expanded(
-            child: Text(
-              meal.title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w800,
-                height: 1.2,
-                letterSpacing: -0.4,
-                color: AppColors.charcoal
-              ),
-            ),
-          ),
-          
-          // calories + price
-          Expanded(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // calories
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(0,4,0,0),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    spacing: 1.5,
-                    children: [
-                      SvgPicture.asset(
-                        'assets/icons/fire.svg',
-                        width: 17,
-                        height: 17,
-                        colorFilter: ColorFilter.mode(AppColors.orange, BlendMode.srcIn) ,
-                      ),
-                      Text(
-                        '${meal.kcal} kcal',
-                        style: const TextStyle(
-                          height: 1.1,
-                          color: AppColors.charcoal,
-                          fontSize: 12, 
-                          fontWeight: FontWeight.bold
-                        )
-                      ),
-                    ],
-                  ),
-                ),
-            
-                //Price
-                Align(
-                  alignment: AlignmentGeometry.bottomRight,
-                  child: Price(
-                    originalPrice: meal.originalPrice,
-                    discountedPrice: meal.discountedPrice,
-                    currency: "EGP",
+                
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: _FavButton(
+                    size: 30,
+                    color: AppColors.cream,
+                    onTap: onFavorite,
+                    isFavourite: meal.isFavourite,
                   ),
                 ),
               ],
             ),
-          ),
-          SizedBox(height: 4),
-
-        ],
+            
+            SizedBox(height: 4),
+      
+            // Title
+            Expanded(
+              child: Text(
+                meal.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  height: 1.2,
+                  letterSpacing: -0.4,
+                  color: AppColors.charcoal
+                ),
+              ),
+            ),
+            
+            // calories + price
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // calories
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(0,4,0,0),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      spacing: 1.5,
+                      children: [
+                        SvgPicture.asset(
+                          'assets/icons/fire.svg',
+                          width: 17,
+                          height: 17,
+                          colorFilter: ColorFilter.mode(AppColors.orange, BlendMode.srcIn) ,
+                        ),
+                        Text(
+                          '${meal.kcal} kcal',
+                          style: const TextStyle(
+                            height: 1.1,
+                            color: AppColors.charcoal,
+                            fontSize: 12, 
+                            fontWeight: FontWeight.bold
+                          )
+                        ),
+                      ],
+                    ),
+                  ),
+              
+                  //Price
+                  Align(
+                    alignment: AlignmentGeometry.bottomRight,
+                    child: Price(
+                      originalPrice: meal.originalPrice,
+                      discountedPrice: meal.discountedPrice,
+                      currency: "EGP",
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 4),
+      
+          ],
+        ),
       ),
     );
   }
