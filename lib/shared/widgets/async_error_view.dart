@@ -25,6 +25,7 @@ class AsyncErrorView extends StatelessWidget {
         width: double.infinity,
         padding: EdgeInsets.symmetric(vertical: 17),
         decoration: BoxDecoration(
+          color: backgroundColor,
           border: Border.all(color: AppColors.outlineGrey),
           borderRadius: BorderRadius.circular(10)
         ),
