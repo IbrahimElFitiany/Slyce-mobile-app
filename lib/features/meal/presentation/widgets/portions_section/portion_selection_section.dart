@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:slyce/features/meal/domain/models/meal_portion.dart';
-import 'package:slyce/features/meal/presentation/widgets/portion_button.dart';
+import 'package:slyce/features/meal/presentation/widgets/portions_section/portion_button.dart';
 import 'package:slyce/shared/app_colors.dart';
 
 class PortionSelectionSection extends StatelessWidget {
