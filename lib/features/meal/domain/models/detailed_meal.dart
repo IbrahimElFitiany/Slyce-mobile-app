@@ -3,10 +3,12 @@ import 'package:slyce/features/meal/domain/models/nutrition_info.dart';
 
 class Ingredient {
 
+  final String id;
   final String name;
   final String imgUrl;
 
   new({
+    required this.id, 
     required this.name, 
     required this.imgUrl
   });
@@ -14,6 +16,7 @@ class Ingredient {
   factory Ingredient.fromJson(Map<String, dynamic> json) {
 
     return Ingredient(
+      id: json['id'],
       name: json['name'],
       imgUrl: json['imgUrl'],
     );
