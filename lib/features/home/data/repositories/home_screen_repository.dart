@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:slyce/features/home/domain/models/category.dart';
 import 'package:slyce/features/home/domain/models/recommended_meal.dart';
+import 'package:slyce/features/home/domain/models/promotion.dart';
 import 'package:slyce/features/home/domain/models/top_rated_restaurant.dart';
 import 'package:slyce/shared/api_client.dart';
 
@@ -27,6 +28,15 @@ class HomeScreenRepository {
         .map((c) => Category.fromJson(c as Map<String, dynamic>))
         .toList();
   }
+
+  Future<List<Address>> getUserAddresses() async {
+    final res = await _apiClient.get<List<dynamic>>('/addresses');
+    final items = res.data ?? const [];
+    return items
+      .map((address) => Address.fromJson(address as Map<String, dynamic>))
+      .toList();
+  }
+
   Future<void> addFavorite(String mealId) async {
 
     await _apiClient.put('/me/favorite-meals/$mealId');
