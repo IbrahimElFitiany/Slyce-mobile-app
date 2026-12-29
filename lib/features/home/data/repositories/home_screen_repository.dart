@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:slyce/features/home/domain/models/address.dart';
 import 'package:slyce/features/home/domain/models/category.dart';
 import 'package:slyce/features/home/domain/models/recommended_meal.dart';
 import 'package:slyce/features/home/domain/models/promotion.dart';
@@ -26,6 +27,14 @@ class HomeScreenRepository {
     final items = res.data ?? const [];
     return items
         .map((c) => Category.fromJson(c as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<List<Promotion>> getPromotions() async {
+    final res = await _apiClient.get<List<dynamic>>('/promotions');
+    final items = res.data ?? const [];
+    return items
+        .map((item) => Promotion.fromJson(item as Map<String, dynamic>))
         .toList();
   }
 

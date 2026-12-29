@@ -95,12 +95,12 @@ class HomeHeader extends ConsumerWidget {
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
-                                color: AppColors.offWhite,
+                                color: AppColors.cream.withValues(alpha: 0.8),
                               ),
                             ),
                             Icon(
                               Icons.arrow_drop_down,
-                              color: AppColors.offWhite,
+                              color: AppColors.cream,
                               size: 18,
                             )
                           ],

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:slyce/features/home/data/repositories/home_screen_repository.dart';
+import 'package:slyce/features/home/presentation/providers/address_provider.dart';
 import 'package:slyce/features/home/presentation/widgets/home_header/address_item.dart';
 import 'package:slyce/shared/app_colors.dart';
 import 'package:slyce/shared/error_messages.dart';
