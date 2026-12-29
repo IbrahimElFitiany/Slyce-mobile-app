@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:slyce/features/home/domain/models/recommended_meal.dart';
+import 'package:slyce/features/home/domain/models/top_rated_restaurant.dart';
 import 'package:slyce/shared/api_client.dart';
 
 class HomeScreenRepository {
@@ -26,6 +27,12 @@ class HomeScreenRepository {
 
   Future<void> removeFavorite(String mealId) async {
     await _apiClient.delete('/me/favorite-meals/$mealId');
+  }
+
+  Future<List<TopRatedRestaurant>> getTopRatedRestaurants() async {
+    final res = await _apiClient.get<List<dynamic>>('/restaurants/top-rated');
+    final items = res.data ?? const [];
+    return items.map((item) => TopRatedRestaurant.fromJson(item as Map<String, dynamic>)).toList();
   }
 
 }
