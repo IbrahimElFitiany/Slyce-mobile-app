@@ -33,4 +33,6 @@ class MealPortion {
       discountedPrice: (json['discountedPrice'] as num?)?.toDouble(),
     );
   }
+
+  bool hasDiscount() => discountedPrice != null;
 }
